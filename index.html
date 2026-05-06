@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Pro Tool</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  }
+
+  h2 {
+    margin-bottom: 20px;
+  }
+
+  input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+  }
+
+  button {
+    margin-top: 10px;
+    padding: 12px;
+    width: 95%;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #2563eb;
+  }
+
+  .secondary {
+    background: #475569;
+  }
+
+  .result {
+    margin-top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #22c55e;
+  }
+
+  .error {
+    color: #ef4444;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💸 Discount Pro</h2>
+
+  <input id="newPrice" placeholder="New Price">
+  <input id="oldDiscount" placeholder="Old Discount">
+  <input id="oldAmount" placeholder="Old Amount">
+
+  <button onclick="calculate()">Calculate</button>
+  <button class="secondary" onclick="copyResult()">Copy Result</button>
+  <button class="secondary" onclick="resetAll()">Reset</button>
+
+  <div class="result" id="result"></div>
+  <div class="error" id="error"></div>
+</div>
+
+<script>
+let lastResult = "";
+
+function calculate() {
+  let newPrice = parseFloat(document.getElementById("newPrice").value);
+  let oldDiscount = parseFloat(document.getElementById("oldDiscount").value);
+  let oldAmount = parseFloat(document.getElementById("oldAmount").value);
+
+  if (isNaN(newPrice) || isNaN(oldDiscount) || isNaN(oldAmount)) {
+    document.getElementById("error").innerText = "⚠️ Enter valid numbers";
+    return;
+  }
+
+  let denominator = oldDiscount + (oldAmount - 1.03);
+
+  if (denominator === 0) {
+    document.getElementById("error").innerText = "⚠️ Invalid equation (division by zero)";
+    return;
+  }
+
+  let result = newPrice * (1 - (oldDiscount / denominator)) * 1.03;
+
+  lastResult = result.toFixed(2);
+
+  document.getElementById("result").innerText = lastResult ;
+  document.getElementById("error").innerText = "";
+}
+
+function copyResult() {
+  if (!lastResult) return;
+  navigator.clipboard.writeText(lastResult);
+  alert("Copied ✅");
+}
+
+function resetAll() {
+  document.getElementById("newPrice").value = "";
+  document.getElementById("oldDiscount").value = "";
+  document.getElementById("oldAmount").value = "";
+  document.getElementById("result").innerText = "";
+  document.getElementById("error").innerText = "";
+}
+</script>
+
+</body>
+</html>
